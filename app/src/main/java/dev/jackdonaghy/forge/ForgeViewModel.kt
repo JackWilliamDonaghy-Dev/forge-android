@@ -92,7 +92,7 @@ class ForgeViewModel(application: Application): AndroidViewModel(application) {
         if (mutable.value.page != ForgePage.HOME) return
         mutable.value = mutable.value.copy(
             page = ForgePage.PREPARATION,
-            pendingPlan = plan,
+            pendingPlan = if (plan.id == LivingDemo.plan.id) plan else Plans.generate(plan.id),
             preparationIndex = 0
         )
     }

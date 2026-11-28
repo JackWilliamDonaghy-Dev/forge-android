@@ -585,7 +585,8 @@ private fun LivingWorkout(
             verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             Text(
-                LivingScenes.heading(scene),
+                if (step.section == WorkoutSection.CORE && step.phase == Phase.EXERCISE)
+                    "CORE FINISHER" else LivingScenes.heading(scene),
                 color = textAccent, fontSize = 13.sp,
                 fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp
             )
