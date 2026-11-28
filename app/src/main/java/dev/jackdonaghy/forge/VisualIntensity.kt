@@ -31,15 +31,30 @@ object VisualIntensity {
         return intensity.toInt().coerceIn(0, 100)
     }
 
-    /** Relative visual load of the named movement, not a scientific exercise score. */
-    private fun movementLoad(name: String): Float = when (name) {
-        "Squat jumps", "Step-back burpees", "Fast feet", "High knees", "Mountain climbers",
-        "Marching high knees" -> 1.0f
-        "Push-ups", "Plank shoulder taps", "Alternating lunges", "Split squats",
-        "Reverse lunges", "Bodyweight squats" -> 0.76f
-        "Incline push-ups", "Squat pulses", "Step-out jacks", "Glute bridge march" -> 0.56f
-        "Forearm plank", "Right side plank", "Left side plank", "Glute bridges",
-        "Dead bugs" -> 0.40f
-        else -> 0.55f
+    /**
+     * Colour responds to the planned movement category, not observed effort.
+     * This mapping covers the full Forge 2 exercise library without assuming
+     * physical measurements or changing the workout's actual difficulty.
+     */
+    private val groupByMovement: Map<String, MovementGroup> = (
+        ExerciseLibrary.foundation.values +
+        ExerciseLibrary.build.values +
+        ExerciseLibrary.challenge.values
+    ).flatten().associate { it.name to it.group }
+
+    private fun movementLoad(name: String): Float {
+        if (name in setOf("Squat jumps", "Step-back burpees", "Fast feet",
+                "Mountain climbers", "High knees")) return 1.0f
+        return when (groupByMovement[name]) {
+            MovementGroup.SQUAT -> 0.73f
+            MovementGroup.HINGE -> 0.54f
+            MovementGroup.PUSH -> 0.75f
+            MovementGroup.UPPER_BACK -> 0.46f
+            MovementGroup.SINGLE_LEG -> 0.79f
+            MovementGroup.CONDITIONING -> 0.86f
+            MovementGroup.CORE_BRACE -> 0.56f
+            MovementGroup.CORE_SIDE -> 0.54f
+            null -> 0.55f
+        }
     }
 }

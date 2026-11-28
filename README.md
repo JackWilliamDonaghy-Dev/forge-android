@@ -1,51 +1,51 @@
-# Forge Fitness — Version 1.1
+# Forge Fitness — Version 2.0 (Review build)
 
-**Stable edition:** native, offline Android fitness companion built with Kotlin
-and Jetpack Compose. Version **1.1.0** adopts the experimentally tested
-**Ambient** interface and is the new stable design baseline.
+**Forge 2.0** introduces randomized, full-body workout plans while retaining
+the user-tested **Forge Ambient** interface and all current controls.
 
-## Workouts
-- Three bodyweight presets: **Foundation (24:20)**, **Build (29:30)** and
-  **Challenge (33:48)**, plus a short interface-preview demo.
-- One practical technique reminder per exercise and an audible next-up cue
-  during rest, with optional countdown beeps.
-- Tap the central timer to pause/resume. Swipe to skip or go back; accessible
-  alternate actions are available. Workouts pause when the app backgrounds.
-- Three tap-anywhere preparation moments: water, workout clothes, floor mat.
-- Session totals saved locally. Demo completion does not change workout stats.
+## Three workout choices
+- **Foundation — 24:20**: five main full-body movements, two repeated rounds.
+- **Build — 29:30**: six main movements, two repeated rounds.
+- **Challenge — 33:48**: six main movements, three repeated rounds.
 
-## Ambient interface (new in 1.1)
-- A single, fixed-position timer and highly readable text.
-- Continuous, phase-sensitive breathing light and soft gradients that never
-  restart abruptly between exercises; visual effort cues are **not** medical
-  or biometric measurements.
-- Full-workout progress indicator weighted by actual time.
-- Four personal colour themes; **Still, Gentle, Alive** ambient motion modes;
-  and Reduce motion, all chosen in a separate Settings screen.
-- A minimalist interface focused on the action the person is doing now.
+A session begins with four warm-up minutes, follows with repeated full-body
+circuits and ends with a **two-round core finisher** (two distinct exercises
+repeated in the same order), followed by a three-minute cooldown.
 
-## Branch/release policy
-- `main` is the reliable stable version 1.1.
-- Experimental concepts stay on `experiment/*`; neither Timefold nor
-  other unapproved extras are included in this release.
-- This release retains Android application ID **`dev.jackdonaghy.forge`**,
-  so it is the same app as v1 rather than a new lab installation.
-- `versionCode` increased from 4 to 5 for Android update eligibility.
-- CI debug APKs may be signed differently on different hosted runners.
-  Android may reject installation over a prior debug build. Uninstalling a
-  previous version clears its local stats/preferences. Before everyday
-  releases, configure stable, protected release signing; never commit
-  keystores or passwords to Git.
+## How randomness works
+The app chooses one exercise per movement category when a workout is selected.
+It locks those selections before the preparation sequence, so exercises never
+change within a session. The next session makes a new selection; occasional
+coincidental repeats are normal. No user-facing controls are added.
 
-## Development
-See [docs/APP_PLAYBOOK.md](docs/APP_PLAYBOOK.md) for our retained workflow and
-device-tested design principles, and [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)
-for exploration ideas.
+Main categories cover knee-dominant legs, hip/glutes, upper pushing, prone
+upper-back activation, cardio/conditioning, and, for Build/Challenge, unilateral
+legs. The finisher pairs core bracing with lateral/rotational core work.
 
-## Limitations
-- No guaranteed background timer/lock-screen service, custom interval editor,
-  cloud sync or fully detailed session history.
-- Exercise plans were reconstructed from the original requirements rather than
-  recovered from the older HTML app.
-- GitHub's automated tests verify code behavior and compilation, not
-  accessibility or workout technique on a physical device.
+## Existing experience preserved
+- Four colour themes and Still/Gentle/Alive ambient breathing modes.
+- Stable centre timer, accessible pause and swipe controls.
+- Total-time progress bar, next-movement voice cues, specific form tips.
+- Tap-through water, clothing and mat preparation screens.
+- Local session stats and optional coaching/beeps.
+- A 37-second interface demo which does not count as a completed workout.
+
+## Safety and limits
+These are bodyweight and equipment-light sessions. Use stable surfaces for
+incline or wall push-ups; switch sides halfway where indicated. Prone upper-
+back movements are activation, not a substitute for loaded pulling exercises.
+Reduce difficulty, pause or stop if needed; built-in intensity is a visual
+design signal, **not** a physiological measurement.
+
+## Release workflow
+This build uses `versionName=2.0.0`, `versionCode=6`, and retains app ID
+`dev.jackdonaghy.forge`. Keep it on the `feature/forge-v2-workout-generator`
+branch until tested and explicitly approved for merging.
+
+Debug APK signing may change between GitHub Actions runners, so installing
+over a different debug build may fail. Uninstalling an earlier Forge build
+removes its local stats and settings. Stable protected release signing is
+required for seamless long-term updates.
+
+See [docs/FORGE_2.0.md](docs/FORGE_2.0.md) and
+[docs/APP_PLAYBOOK.md](docs/APP_PLAYBOOK.md) for implementation and design details.
